@@ -1,0 +1,18 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: WorkAudit Tests
+Bundle-SymbolicName: org.brlog.workaudit.tests
+Bundle-Version: 0.1.0.qualifier
+Bundle-Vendor: brlog
+Fragment-Host: org.brlog.workaudit
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Import-Package: javax.imageio,
+ javax.xml.parsers,
+ org.w3c.dom,
+ org.xml.sax
+Require-Bundle: org.junit.jupiter.api,
+ org.junit.jupiter.engine,
+ org.junit.jupiter.params,
+ org.junit.platform.commons,
+ org.junit.platform.engine,
+ org.junit.platform.launcher

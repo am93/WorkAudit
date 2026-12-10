@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <!-- Recording must work without opening the view: the early startup hook only registers listeners (cheap). -->
+   <extension point="org.eclipse.ui.startup">
+      <startup class="org.brlog.workaudit.ui.StartupHook">
+      </startup>
+   </extension>
+   <extension point="org.eclipse.ui.views">
+      <category
+            id="org.brlog.workaudit.category"
+            name="WorkAudit">
+      </category>
+      <view
+            category="org.brlog.workaudit.category"
+            class="org.brlog.workaudit.ui.WorkAuditView"
+            icon="icons/workaudit.png"
+            id="org.brlog.workaudit.view"
+            name="WorkAudit"
+            restorable="true">
+      </view>
+   </extension>
+   <extension point="org.eclipse.ui.commands">
+      <command
+            id="org.brlog.workaudit.showView"
+            name="Show WorkAudit"
+            description="Opens the WorkAudit view (log of saved Integration Server assets)">
+      </command>
+   </extension>
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            class="org.brlog.workaudit.ui.ShowViewHandler"
+            commandId="org.brlog.workaudit.showView">
+      </handler>
+   </extension>
+   <extension point="org.eclipse.ui.preferencePages">
+      <page
+            class="org.brlog.workaudit.ui.WorkAuditPreferencePage"
+            id="org.brlog.workaudit.ui.preferences"
+            name="WorkAudit">
+      </page>
+   </extension>
+</plugin>

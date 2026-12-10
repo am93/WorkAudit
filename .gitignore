@@ -1,0 +1,9 @@
+target/
+bin/
+*.class
+.DS_Store
+.metadata/
+.recommenders/
+.tycho-consumer-pom.xml
+**/.tycho-consumer-pom.xml
+.polyglot.*

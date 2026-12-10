@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.brlog.workaudit</groupId>
+  <artifactId>org.brlog.workaudit.parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>WorkAudit - Parent</name>
+  <!-- Build requirements: JDK 17 (or older than 21) and Apache Maven 3.9.x.
+       Tycho 4.x does NOT work with Maven 3.10+ (maven-resolver 2.x); Tycho 5 needs JDK 21.
+       Build: mvn -B clean verify   -> p2 repo in WorkAuditRepository/target/repository -->
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Newest Tycho line that runs on JDK 17 (Tycho 5.x requires JDK 21). -->
+    <tycho.version>4.0.13</tycho.version>
+    <!-- Java level of the bundles; everything must stay loadable on JDK 17 (class file major 61). -->
+    <java.release>17</java.release>
+  </properties>
+
+  <modules>
+    <module>WorkAuditTarget</module>
+    <module>WorkAudit</module>
+    <module>WorkAudit.tests</module>
+    <module>WorkAuditFeature</module>
+    <module>WorkAuditRepository</module>
+  </modules>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.eclipse.tycho</groupId>
+          <artifactId>tycho-surefire-plugin</artifactId>
+          <version>${tycho.version}</version>
+          <configuration>
+            <useUIHarness>false</useUIHarness>
+            <useUIThread>false</useUIThread>
+            <product>org.eclipse.platform.ide</product>
+            <application>org.eclipse.ui.ide.workbench</application>
+            <failIfNoTests>false</failIfNoTests>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-maven-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <extensions>true</extensions>
+      </plugin>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>target-platform-configuration</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <target>
+            <artifact>
+              <groupId>org.brlog.workaudit</groupId>
+              <artifactId>org.brlog.workaudit.target</artifactId>
+              <version>0.1.0-SNAPSHOT</version>
+            </artifact>
+          </target>
+          <environments>
+            <environment><os>macosx</os><ws>cocoa</ws><arch>aarch64</arch></environment>
+            <environment><os>macosx</os><ws>cocoa</ws><arch>x86_64</arch></environment>
+            <environment><os>win32</os><ws>win32</ws><arch>x86_64</arch></environment>
+            <environment><os>linux</os><ws>gtk</ws><arch>x86_64</arch></environment>
+          </environments>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-compiler-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <!-- Class file target level; each bundle's .settings/org.eclipse.jdt.core.prefs is honoured too. -->
+          <release>${java.release}</release>
+          <useProjectSettings>true</useProjectSettings>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-packaging-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <format>yyyyMMddHHmm</format>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

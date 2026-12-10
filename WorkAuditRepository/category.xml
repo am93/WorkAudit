@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="org.brlog.workaudit.feature" version="0.0.0">
+      <category name="WorkAudit"/>
+   </feature>
+   <category-def name="WorkAudit" label="WorkAudit"/>
+</site>

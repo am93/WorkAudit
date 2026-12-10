@@ -1,0 +1,36 @@
+WorkAudit
+Copyright (c) 2026 am93 (Anze Medved). Licensed under the MIT License (see LICENSE).
+
+The LICENSE file lists both copyright lines because parts of this project derive from VerticalTabs
+(https://github.com/fidley/VerticalTabs), Copyright (c) 2023 Lukasz Pegiel, MIT License, directly or through the
+author's sibling projects SafetyLight and FuzzyFind (both also MIT; each has a LICENSE and a NOTICE file with
+"contributors" copyright and the VerticalTabs portions).
+
+Derived from VerticalTabs (MIT, Copyright (c) 2023 Lukasz Pegiel):
+  - Tycho build structure: root pom.xml (target platform / compiler / surefire / packaging configuration), the
+    target definition (Eclipse 2022-09 + Orbit 2022-09 JUnit 5), p2 repository + category.xml and feature.xml layout
+                                           -> pom.xml, WorkAuditTarget/, WorkAuditFeature/, WorkAuditRepository/
+  - tools/check-bytecode.sh (class file major version check)
+  - .github/workflows/build.yml (JDK 17 build workflow)
+  - BUILD.md (structure and wording of the build notes)
+  - JavaCompatibilityTest approach (class file major version assertion)
+  - .settings/org.eclipse.jdt.core.prefs (Java 17 compiler settings)
+  - the technique of VerticalTabs' StateFileStore (private directory, temp file + force + atomic move, owner-only
+    permissions) -> WorkAudit/src/org/brlog/workaudit/store/PrivateFiles.java (rewritten for byte arrays
+    and NOFOLLOW_LINKS reads; carries both copyright lines in its header)
+  - Activator / plugin.xml / MANIFEST.MF conventions
+No VerticalTabs identifiers or packages (com.abapblog.*) are used.
+
+Reused from the author's own SafetyLight (MIT, "SafetyLight contributors", with the VerticalTabs portions above):
+  - TooltipParser: the host, port and control-character rules were taken over and the result changed to
+    server / package / entity (parse/TooltipParser.java is an adaptation, not a copy)
+  - Metrics: the counter and diagnostics pattern (metrics/Metrics.java is new code in that style)
+  - Activator: state directory and rate-limited logging (same shape)
+  - docs/SECURITY.md structure
+
+Reused from the author's own FuzzyFind (MIT, "FuzzyFind contributors", with the VerticalTabs portions above):
+  - build scaffold only (same Tycho layout as SafetyLight); no FuzzyFind code is used. The planned Phase 2 view follows
+    the general view / preference page patterns of FuzzyFind and VerticalTabs; no source text is copied.
+
+Everything else (model, parse, tracking, store, export, sort, settings, metrics, tests) was written for WorkAudit.
+Eclipse platform APIs are used as a library (EPL-2.0); no Eclipse source is included.
