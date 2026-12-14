@@ -2,7 +2,7 @@
 <feature
       id="org.brlog.workaudit.feature"
       label="WorkAudit"
-      version="0.1.0.qualifier"
+      version="0.1.1.qualifier"
       provider-name="brlog">
 
    <description>

@@ -4,11 +4,11 @@
   <parent>
     <groupId>org.brlog.workaudit</groupId>
     <artifactId>org.brlog.workaudit.parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.1-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>org.brlog.workaudit</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.1-SNAPSHOT</version>
   <packaging>eclipse-plugin</packaging>
   <name>WorkAudit</name>
   <description>Per-day log of the Integration Server assets saved in the IDE (first and last save per entity).</description>

@@ -184,11 +184,32 @@ final class EditorWatcher implements IWindowListener, IPartListener2, IPropertyL
                 return; // not realised yet: partOpened follows when it is
             }
             if (registry.attach(er, ed)) {
+                rememberIcon(er, ed);
                 tracker.attach(ed, ed.isDirty()); // baseline: restored editors are clean, nothing is recorded
                 er.addPropertyListener(this);
             }
         } catch (RuntimeException e) {
             Activator.log("Editor attach failed", e); //$NON-NLS-1$
+        }
+    }
+
+    /** Copies the tab icon of this editor's type for the tree (UI thread; never creates anything). */
+    private void rememberIcon(IEditorReference er, IEditorPart ed) {
+        try {
+            IEditorInput in = ed.getEditorInput();
+            org.brlog.workaudit.model.EntityType t = SettingsStore.get().typeTable().resolve(er.getId(),
+                    ed.getClass().getName(), in == null ? null : in.getClass().getName());
+            org.eclipse.swt.widgets.Display d = workbench.getDisplay();
+            if (t == null || t.isUnknown() || d == null) {
+                return;
+            }
+            d.asyncExec(() -> {
+                if (!stopped) {
+                    TreeIcons.remember(t, ed.getTitleImage());
+                }
+            });
+        } catch (RuntimeException e) {
+            // optional
         }
     }
 
@@ -213,6 +234,7 @@ final class EditorWatcher implements IWindowListener, IPartListener2, IPropertyL
     private EditTracker.Identity identityOf(IEditorPart ed) {
         IEditorReference ref = registry.refOf(ed);
         String id = ref == null ? null : ref.getId();
+        rememberIcon(ref, ed);
         String tooltip = ed.getTitleToolTip();
         IEditorInput input = ed.getEditorInput();
         String inputTip = input == null ? null : input.getToolTipText();

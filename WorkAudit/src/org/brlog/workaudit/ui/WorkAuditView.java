@@ -196,8 +196,7 @@ public class WorkAuditView extends ViewPart implements IPartListener2 {
             if (column != 0 || !(element instanceof Node n)) {
                 return null;
             }
-            ISharedImages si = PlatformUI.getWorkbench().getSharedImages();
-            return si.getImage(n.kind() == Node.Kind.ENTITY ? ISharedImages.IMG_OBJ_FILE : ISharedImages.IMG_OBJ_FOLDER);
+            return TreeIcons.of(n);
         }
 
         @Override

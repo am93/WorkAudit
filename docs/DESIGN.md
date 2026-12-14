@@ -1,7 +1,7 @@
 # WorkAudit design
 
 Target: webMethods Designer 11.1 = Eclipse 4.25 (2022-09), Windows, Java 17 runtime (class files major <= 61).
-Bundle `org.brlog.workaudit`, version 0.1.0. Research findings and decisions (sections 1 to 6), the SWT-free core (section 7, Phase 1), the Phase 2
+Bundle `org.brlog.workaudit`, version 0.1.1. Research findings and decisions (sections 1 to 6), the SWT-free core (section 7, Phase 1), the Phase 2
 specification (section 8) and its implemented state with the deviations from the specification (section 8.7). Everything is built and unit-tested;
 nothing has run inside Designer (section 8.6 is the first-run checklist).
 
