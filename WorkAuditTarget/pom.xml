@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.brlog.workaudit</groupId>
     <artifactId>org.brlog.workaudit.parent</artifactId>
-    <version>0.1.1-SNAPSHOT</version>
+    <version>0.1.2-SNAPSHOT</version>
   </parent>
   <artifactId>org.brlog.workaudit.target</artifactId>
   <packaging>eclipse-target-definition</packaging>

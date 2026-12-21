@@ -4,7 +4,7 @@
 
   <groupId>org.brlog.workaudit</groupId>
   <artifactId>org.brlog.workaudit.parent</artifactId>
-  <version>0.1.1-SNAPSHOT</version>
+  <version>0.1.2-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>WorkAudit - Parent</name>
   <!-- Build requirements: JDK 17 (or older than 21) and Apache Maven 3.9.x.
@@ -60,7 +60,7 @@
             <artifact>
               <groupId>org.brlog.workaudit</groupId>
               <artifactId>org.brlog.workaudit.target</artifactId>
-              <version>0.1.1-SNAPSHOT</version>
+              <version>0.1.2-SNAPSHOT</version>
             </artifact>
           </target>
           <environments>

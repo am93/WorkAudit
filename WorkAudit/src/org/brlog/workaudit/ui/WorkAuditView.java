@@ -127,6 +127,20 @@ public class WorkAuditView extends ViewPart implements IPartListener2 {
         viewer.setUseHashlookup(true);
         viewer.setContentProvider(new Content());
         ColumnViewerToolTipSupport.enableFor(viewer);
+        MenuManager ctx = new MenuManager();
+        ctx.setRemoveAllWhenShown(true);
+        ctx.addMenuListener(m -> {
+            List<String> names = selectedPackageNames();
+            if (!names.isEmpty()) {
+                m.add(new Action(names.size() == 1 ? "Copy Package Name" : "Copy Package Names") { //$NON-NLS-1$ //$NON-NLS-2$
+                    @Override
+                    public void run() {
+                        copyText(String.join("\n", names), "Package name copied to the clipboard."); //$NON-NLS-1$ //$NON-NLS-2$
+                    }
+                });
+            }
+        });
+        viewer.getTree().setMenu(ctx.createContextMenu(viewer.getTree()));
         int[] widths = { 280, 110, 150, 150 };
         for (int i = 0; i < TimeLabels.COLUMNS.length; i++) {
             TreeViewerColumn c = new TreeViewerColumn(viewer, SWT.NONE);
@@ -725,6 +739,27 @@ public class WorkAuditView extends ViewPart implements IPartListener2 {
         };
         job.setSystem(true);
         job.schedule();
+    }
+
+    /** Names of the selected package rows, in selection order. */
+    private List<String> selectedPackageNames() {
+        List<String> names = new ArrayList<>();
+        for (Object o : viewer.getStructuredSelection().toList()) {
+            if (o instanceof Node n && n.kind() == Node.Kind.PACKAGE) {
+                names.add(n.name());
+            }
+        }
+        return names;
+    }
+
+    private void copyText(String text, String message) {
+        Clipboard cb = new Clipboard(getSite().getShell().getDisplay());
+        try {
+            cb.setContents(new Object[] { text }, new Transfer[] { TextTransfer.getInstance() });
+        } finally {
+            cb.dispose();
+        }
+        getViewSite().getActionBars().getStatusLineManager().setMessage(message);
     }
 
     private void copyDiagnostics(boolean redact) {

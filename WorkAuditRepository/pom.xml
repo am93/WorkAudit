@@ -4,11 +4,11 @@
   <parent>
     <groupId>org.brlog.workaudit</groupId>
     <artifactId>org.brlog.workaudit.parent</artifactId>
-    <version>0.1.1-SNAPSHOT</version>
+    <version>0.1.2-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <artifactId>org.brlog.workaudit.repository</artifactId>
-  <version>0.1.1-SNAPSHOT</version>
+  <version>0.1.2-SNAPSHOT</version>
   <packaging>eclipse-repository</packaging>
   <name>WorkAudit - p2 Repository</name>
   <!-- Output: target/repository (add in Eclipse via Help > Install New Software > Add > Local...) -->
